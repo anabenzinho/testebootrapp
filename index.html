@@ -1,0 +1,386 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Princesa Sofia - Reino Encantado</title>
+
+  <!-- Google Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Parisienne&family=Poppins:wght@300;600&display=swap" rel="stylesheet" />
+
+  <style>
+    /* Reset básico */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Poppins', sans-serif;
+      background: linear-gradient(135deg, #f5e6f7, #d4b9e0);
+      color: #4b2c77;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* Navbar */
+    nav {
+      background: linear-gradient(90deg, #a37acc, #7c4bbd);
+      font-family: 'Parisienne', cursive;
+      font-size: 1.8rem;
+      letter-spacing: 2px;
+      box-shadow: 0 4px 10px rgba(124, 75, 189, 0.5);
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      padding: 12px 20px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    nav .logo {
+      color: #f0e6fa;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      user-select: none;
+      cursor: default;
+    }
+    nav .logo img {
+      height: 40px;
+      filter: brightness(0) invert(1);
+    }
+    nav ul {
+      list-style: none;
+      display: flex;
+      gap: 25px;
+    }
+    nav ul li a {
+      color: #d4b9e0;
+      font-weight: 600;
+      text-decoration: none;
+      transition: color 0.3s ease;
+    }
+    nav ul li a:hover, nav ul li a.active {
+      color: #f0e6fa;
+      text-shadow: 0 0 8px #9b59b6;
+    }
+
+    /* Header section (Início) */
+    header {
+      text-align: center;
+      padding: 60px 20px 40px;
+    }
+    header h1 {
+      font-family: 'Parisienne', cursive;
+      font-size: 3.5rem;
+      color: #6e3fa4;
+      margin-bottom: 15px;
+      position: relative;
+    }
+    header h1::after {
+      content: "";
+      display: block;
+      width: 100px;
+      height: 4px;
+      background: #a37acc;
+      margin: 10px auto 0;
+      border-radius: 10px;
+    }
+    header p {
+      max-width: 700px;
+      margin: 20px auto 0;
+      font-size: 1.3rem;
+      color: #553d7a;
+      line-height: 1.6;
+    }
+
+    /* Sections container */
+    main {
+      flex: 1;
+      width: 90%;
+      max-width: 1000px;
+      margin: 0 auto 60px;
+    }
+
+    section {
+      background: white;
+      border-radius: 20px;
+      padding: 35px 40px;
+      box-shadow: 0 8px 25px rgba(123, 82, 167, 0.25);
+      margin-bottom: 50px;
+    }
+    section h2 {
+      font-family: 'Parisienne', cursive;
+      color: #6e3fa4;
+      margin-bottom: 25px;
+      text-align: center;
+      font-size: 2.8rem;
+      position: relative;
+    }
+    section h2::after {
+      content: "";
+      display: block;
+      width: 100px;
+      height: 4px;
+      background: #a37acc;
+      margin: 10px auto 0;
+      border-radius: 10px;
+    }
+    section p, section ul {
+      font-size: 1.15rem;
+      color: #553d7a;
+      line-height: 1.7;
+    }
+    section ul {
+      padding-left: 25px;
+      margin-top: 15px;
+    }
+    section ul li {
+      margin-bottom: 12px;
+    }
+    .highlight {
+      color: #9b59b6;
+      font-weight: 700;
+    }
+
+    /* Personagens cards grid */
+    #personagens .cards-container {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 25px;
+      margin-top: 20px;
+    }
+    .personagem-card {
+      background: #f9f5fc;
+      border-radius: 18px;
+      padding: 20px;
+      box-shadow: 0 8px 18px rgba(156, 84, 190, 0.2);
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+      cursor: default;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+    }
+    .personagem-card:hover {
+      transform: translateY(-8px);
+      box-shadow: 0 15px 25px rgba(156, 84, 190, 0.35);
+    }
+    .personagem-card img {
+      width: 140px;
+      height: 140px;
+      border-radius: 50%;
+      object-fit: cover;
+      margin-bottom: 15px;
+      border: 3px solid #a37acc;
+    }
+    .personagem-name {
+      font-family: 'Parisienne', cursive;
+      font-size: 1.6rem;
+      color: #7c4bbd;
+      margin-bottom: 10px;
+    }
+    .personagem-desc {
+      font-size: 1rem;
+      color: #6a4e8c;
+      line-height: 1.4;
+    }
+
+    /* Contato Form */
+    #contato form {
+      max-width: 600px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      gap: 15px;
+    }
+    #contato label {
+      font-weight: 600;
+      color: #6e3fa4;
+    }
+    #contato input, #contato textarea {
+      padding: 12px 15px;
+      font-size: 1rem;
+      border: 2px solid #a37acc;
+      border-radius: 10px;
+      transition: border-color 0.3s ease;
+      resize: vertical;
+      font-family: 'Poppins', sans-serif;
+    }
+    #contato input:focus, #contato textarea:focus {
+      border-color: #7c4bbd;
+      outline: none;
+      box-shadow: 0 0 8px #9b59b6aa;
+    }
+    #contato button {
+      background-color: #9b59b6;
+      color: white;
+      border: none;
+      font-weight: 600;
+      padding: 12px 0;
+      border-radius: 50px;
+      font-size: 1.1rem;
+      cursor: pointer;
+      box-shadow: 0 5px 15px rgba(155, 89, 182, 0.5);
+      transition: background-color 0.3s ease, box-shadow 0.3s ease;
+      user-select: none;
+    }
+    #contato button:hover {
+      background-color: #7d3c98;
+      box-shadow: 0 8px 25px rgba(125, 60, 152, 0.7);
+    }
+
+    /* Footer */
+    footer {
+      background-color: #7c4bbd;
+      color: white;
+      padding: 18px 0;
+      text-align: center;
+      font-size: 0.95rem;
+      user-select: none;
+      box-shadow: 0 -3px 10px rgba(124, 75, 189, 0.4);
+    }
+
+    /* Responsive */
+    @media (max-width: 600px) {
+      header h1 {
+        font-size: 2.8rem;
+      }
+      section {
+        padding: 25px 20px;
+      }
+      nav ul {
+        gap: 15px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- Navbar -->
+  <nav>
+    <div class="logo">
+      <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/3/3e/Disney_wordmark.svg/1280px-Disney_wordmark.svg.png" alt="Logo Disney" />
+      Princesa Sofia
+    </div>
+    <ul>
+      <li><a href="#inicio" class="active">Início</a></li>
+      <li><a href="#sobre">Sobre</a></li>
+      <li><a href="#aventuras">Aventuras</a></li>
+      <li><a href="#personagens">Personagens</a></li>
+      <li><a href="#contato">Contato</a></li>
+    </ul>
+  </nav>
+
+  <!-- Header Section -->
+  <header id="inicio">
+    <h1>Bem vindo(a) a encântia</h1>
+    <p>
+      Venha descobrir o mundo mágico de Sofia, a princesa que conquistou corações com sua gentileza, coragem e espírito aventureiro. Aqui você vai conhecer tudo sobre suas histórias, amigos e as lições de amizade que ela compartilha,confira suas aventuras e seus amigos leais.
+
+  <main>
+    <!-- Sobre -->
+    <section id="sobre">
+      <h2>Sobre a Princesa Sofia</h2>
+      <p>
+        Sofia é uma garota comum que, de repente, se torna princesa ao sua mãe casar-se com o rei de Encântia! Com a ajuda do seu <span class="highlight">Amuleto Mágico</span>, ela aprende que a verdadeira realeza está no coração.
+      </p>
+      <p>
+        Sua jornada é cheia de descobertas, ensinando valores como gentileza, honestidade, coragem e empatia para crianças de todas as idades. Sofia prova que ser uma princesa é ser uma líder bondosa, amiga fiel e aventureira destemida.
+      </p>
+      <p>
+        A série da Disney Junior encanta com seus episódios repletos de magia, personagens cativantes e lições valiosas para a vida.
+      </p>
+    </section>
+
+    <!-- Aventuras -->
+    <section id="aventuras">
+      <h2>As Aventuras de Sofia</h2>
+      <p>
+        No reino encantado de Encântia, Sofia vive aventuras mágicas ao lado de seus amigos e criaturas encantadas. Cada história traz desafios que a ajudam a crescer e aprender.
+      </p>
+      <ul>
+        <li><strong>Amizade Verdadeira:</strong> Sofia descobre o valor dos amigos que estão presentes nas alegrias e dificuldades.</li>
+        <li><strong>Magia do Amuleto:</strong> O poder do amuleto depende do coração puro e das boas ações de Sofia.</li>
+        <li><strong>Desafios e Superação:</strong> Seja enfrentando dragões ou ajudando aldeões, Sofia usa sua coragem e bondade para vencer.</li>
+        <li><strong>Lições de Vida:</strong> Cada episódio transmite ensinamentos sobre respeito, diversidade e solidariedade.</li>
+      </ul>
+    </section>
+
+    <!-- Personagens -->
+    <section id="personagens">
+      <h2>Personagens Principais</h2>
+      <div class="cards-container">
+        <article class="personagem-card">
+          <img src="c:\Users\user2\testebootstrapA\img117.png" alt="img117" />
+          <h3 class="personagem-name">Princesa Sofia</h3>
+          <p class="personagem-desc">
+            A protagonista, uma garota gentil, corajosa e bondosa que aprende a ser uma princesa de verdade com seu amuleto mágico.
+          </p>
+        </article>
+
+        <article class="personagem-card">
+          <img src="c:\Users\user2\testebootstrapA\img116.png" alt="img116" />
+          <h3 class="personagem-name">Princesa Amber</h3>
+          <p class="personagem-desc">
+            Irmã mais velha de Sofia, inicialmente um pouco mimada, mas que cresce para se tornar uma amiga importante e confidente.
+          </p>
+        </article>
+
+        <article class="personagem-card">
+          <img src="c:\Users\user2\testebootstrapA\img115.png" alt="img115" />
+          <h3 class="personagem-name">Príncipe James</h3>
+          <p class="personagem-desc">
+            Irmão mais novo de Sofia, aventureiro e sempre pronto para ajudar seus amigos.
+          </p>
+        </article>
+
+        <article class="personagem-card">
+          <img src="c:\Users\user2\testebootstrapA\img111.jpg" alt="img111" />
+          <h3 class="personagem-name">Amuleto Mágico</h3>
+          <p class="personagem-desc">
+            O amuleto que Sofia usa, com poderes mágicos que respondem a um coração puro e ajudam em suas aventuras.
+          </p>
+        </article>
+        
+        
+
+        <article class="personagem-card">
+          <img src="c:\Users\user2\testebootstrapA\img119.png" alt="img19" />
+          <h3 class="personagem-name">Clouver</h3>
+          <p class="personagem-desc">
+           Clover é o coelho falante da Princesa Sofia. Ele é divertido, guloso e muito leal, sempre ajudando Sofia em suas aventuras com bom humor.
+
+          </p>
+        </article>
+      </div>
+    </section>
+
+     <!-- Contato-->
+    <section id="contato">
+      <h2>Contato</h2>
+      <form action="#" method="POST" onsubmit="alert('Mensagem enviada! Obrigado por entrar em contato!'); return false;">
+        <label for="nome">Nome:</label>
+        <input type="text" id="nome" name="nome" required placeholder="Seu nome" />
+
+        <label for="email">E-mail:</label>
+        <input type="email" id="email" name="email" required placeholder="seuemail@exemplo.com" />
+
+        <label for="mensagem">Mensagem:</label>
+        <textarea id="mensagem" name="mensagem" rows="5" required placeholder="Escreva sua mensagem aqui..."></textarea>
+
+        <button type="submit">Enviar</button>
+      </form>
+    </section>
+  </main>
+
+  <footer>
+    &copy; 2025 Princesa Sofia - Todos os direitos reservados
+  </footer>
+
+</body>
+</html>
